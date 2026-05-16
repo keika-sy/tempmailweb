@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Driftz — Temporary Email</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-elevated: rgba(18, 18, 30, 0.6);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --glass-hover: rgba(255, 255, 255, 0.06);
+            --text: #f0f0f5;
+            --text-secondary: #8a8a9a;
+            --text-muted: #5a5a6a;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.3);
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --nav-height: 56px;
+            --nav-gap: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding-bottom: calc(var(--nav-height) + var(--nav-gap) + 16px);
+        }
+
+        /* Animated Background */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            animation: float-orb 20s ease-in-out infinite;
+        }
+        
+        .orb-1 { width: 400px; height: 400px; background: var(--primary); top: -15%; right: -10%; }
+        .orb-2 { width: 350px; height: 350px; background: var(--accent); bottom: -15%; left: -10%; animation-delay: -7s; }
+        .orb-3 { width: 250px; height: 250px; background: #a855f7; top: 40%; left: 30%; animation-delay: -14s; opacity: 0.06; }
+        
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Header */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            box-shadow: 0 0 16px var(--primary-glow);
+        }
+        
+        .api-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            transition: 0.3s;
+        }
+        .status-dot.ok { background: var(--success); box-shadow: 0 0 6px var(--success); }
+        .status-dot.degraded { background: var(--warning); box-shadow: 0 0 6px var(--warning); }
+        .status-dot.error { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+
+        /* Floating Bottom Navbar */
+        .navbar-float {
+            position: fixed;
+            bottom: var(--nav-gap);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            background: rgba(18, 18, 30, 0.75);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 5px;
+            display: flex;
+            gap: 3px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03);
+            max-width: calc(100% - 24px);
+            width: auto;
+        }
+        
+        .navbar-float::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-xl);
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 40%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        
+        .nav-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 7px 16px;
+            border-radius: var(--radius);
+            font-size: 0.62rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            background: transparent;
+            min-width: 56px;
+            white-space: nowrap;
+        }
+        
+        .nav-item i {
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 1px;
+        }
+        
+        .nav-item:hover {
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.03);
+        }
+        
+        .nav-item.active {
+            color: var(--text);
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(6,182,212,0.1));
+            box-shadow: 0 0 20px rgba(99,102,241,0.1);
+        }
+        
+        .nav-item.active i {
+            color: var(--primary);
+            text-shadow: 0 0 12px var(--primary-glow);
+            transform: scale(1.1);
+        }
+        
+        .nav-indicator {
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active .nav-indicator {
+            opacity: 1;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-header {
+            margin-bottom: 16px;
+        }
+        
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            background: linear-gradient(135deg, var(--text), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-desc {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(255,255,255,0.1);
+        }
+        
+        .glass-card.glow {
+            border-color: rgba(99,102,241,0.12);
+            box-shadow: 0 0 40px rgba(99,102,241,0.05), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .card-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-title i { color: var(--primary); font-size: 0.78rem; }
+
+        /* Email Display */
+        .email-display {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        
+        .email-text {
+            flex: 1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--text);
+            word-break: break-all;
+            line-height: 1.5;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .email-text.placeholder { color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 0.78rem; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.78rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            color: white;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 30px var(--primary-glow); }
+        .btn-primary:active:not(:disabled) { transform: translateY(0); }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+            color: var(--text);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-secondary:hover:not(:disabled) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+        
+        .btn-danger {
+            background: rgba(239,68,68,0.08);
+            color: var(--danger);
+            border: 1px solid rgba(239,68,68,0.15);
+        }
+        .btn-danger:hover:not(:disabled) { background: var(--danger); color: white; box-shadow: 0 4px 20px rgba(239,68,68,0.3); }
+        
+        .btn-sm { padding: 5px 10px; font-size: 0.72rem; }
+        
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .btn-icon:hover:not(:disabled) { background: rgba(99,102,241,0.1); color: var(--primary); border-color: rgba(99,102,241,0.3); box-shadow: 0 0 15px var(--primary-glow); }
+        .btn-icon:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* Timer */
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .timer-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; }
+        .timer-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 2px; transition: width 1s linear; box-shadow: 0 0 8px var(--accent-glow); }
+        .timer-text { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); min-width: 42px; text-align: right; }
+
+        /* Email List */
+        .email-list { display: flex; flex-direction: column; gap: 6px; }
+        
+        .email-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(0,0,0,0.15);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .email-item:hover { border-color: rgba(99,102,241,0.2); background: rgba(99,102,241,0.04); transform: translateX(2px); }
+        .email-item.has-attach { border-left: 2px solid var(--primary); }
+        
+        .email-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+        
+        .email-info { flex: 1; min-width: 0; }
+        .email-sender { font-weight: 500; font-size: 0.78rem; color: var(--text); margin-bottom: 1px; }
+        .email-subject { font-size: 0.72rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        
+        .email-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .email-time { font-size: 0.65rem; color: var(--text-muted); }
+        
+        .attach-badge {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 2px 6px;
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 8px;
+            font-size: 0.6rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Empty */
+        .empty { text-align: center; padding: 32px 16px; color: var(--text-muted); }
+        .empty i { font-size: 1.6rem; margin-bottom: 8px; display: block; opacity: 0.3; }
+        .empty h4 { color: var(--text-secondary); font-size: 0.82rem; margin-bottom: 2px; font-weight: 500; }
+        .empty p { font-size: 0.72rem; }
+
+        /* Form */
+        .form-group { margin-bottom: 12px; }
+        .form-label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 9px 11px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 0.82rem;
+            font-family: inherit;
+            transition: all 0.25s ease;
+        }
+        .form-input:focus { outline: none; border-color: rgba(99,102,241,0.4); box-shadow: 0 0 0 3px rgba(99,102,241,0.08); }
+        .form-input::placeholder { color: var(--text-muted); }
+
+        /* Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        /* Health */
+        .health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+        
+        .health-card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .health-card:hover { border-color: rgba(255,255,255,0.1); }
+        .health-card i { font-size: 1.2rem; margin-bottom: 6px; display: block; }
+        .health-card.ok i { color: var(--success); text-shadow: 0 0 8px rgba(34,197,94,0.3); }
+        .health-card.degraded i { color: var(--warning); text-shadow: 0 0 8px rgba(245,158,11,0.3); }
+        .health-card.error i { color: var(--danger); text-shadow: 0 0 8px rgba(239,68,68,0.3); }
+        .health-name { font-size: 0.72rem; font-weight: 600; color: var(--text); }
+        .health-val { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* Domain tags */
+        .domain-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+        .domain-chip {
+            padding: 4px 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.25s ease;
+        }
+        .domain-chip:hover { border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.05); color: var(--text); }
+
+        /* Stats */
+        .stats-row { display: flex; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+        .stat { display: flex; align-items: baseline; gap: 4px; }
+        .stat-num { font-weight: 700; font-size: 1rem; color: var(--text); }
+        .stat-label { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Modal */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .modal-bg.active { display: flex; animation: fade 0.25s ease; }
+        
+        .modal {
+            background: var(--glass);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 640px;
+            max-height: 85vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+        
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-title { font-weight: 600; font-size: 0.9rem; }
+        
+        .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+        
+        .detail-subject { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .detail-meta span { display: flex; align-items: center; gap: 4px; }
+        .detail-meta i { color: var(--text-muted); font-size: 0.7rem; }
+        
+        .detail-body {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 14px;
+            font-size: 0.78rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            word-break: break-word;
+        }
+        .detail-body pre { white-space: pre-wrap; word-wrap: break-word; font-family: 'Inter', sans-serif; margin: 0; }
+        
+        .attach-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+        .attach-chip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .attach-chip:hover { border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.08); }
+
+        /* Toast */
+        .toast-stack {
+            position: fixed;
+            top: 60px;
+            right: 12px;
+            z-index: 400;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .toast {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-left: 2px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            animation: slideDown 0.3s ease;
+            max-width: 280px;
+        }
+        .toast.err { border-left-color: var(--danger); }
+        .toast.warn { border-left-color: var(--warning); }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Spinner */
+        .spin {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.02) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+
+        /* Section */
+        .section { display: none; }
+        .section.active { display: block; animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* === MOBILE OPTIMIZATIONS === */
+        @media (max-width: 480px) {
+            .main { padding: 12px; }
+            .page-title { font-size: 1.1rem; }
+            .page-desc { font-size: 0.72rem; }
+            
+            .glass-card { padding: 14px; margin-bottom: 10px; border-radius: var(--radius); }
+            .card-header { margin-bottom: 10px; }
+            .card-title { font-size: 0.78rem; }
+            
+            .email-display { padding: 10px 12px; }
+            .email-text { font-size: 0.75rem; line-height: 1.4; }
+            
+            .btn { padding: 8px 12px; font-size: 0.72rem; }
+            .btn-icon { width: 30px; height: 30px; font-size: 0.7rem; }
+            
+            .timer-box { padding: 8px 10px; }
+            .timer-text { font-size: 0.7rem; }
+            
+            .email-item { padding: 8px 10px; }
+            .email-avatar { width: 28px; height: 28px; font-size: 0.7rem; }
+            .email-sender { font-size: 0.75rem; }
+            .email-subject { font-size: 0.68rem; }
+            
+            .empty { padding: 24px 12px; }
+            .empty i { font-size: 1.4rem; }
+            .empty h4 { font-size: 0.78rem; }
+            
+            .navbar-float { padding: 4px; }
+            .nav-item { padding: 6px 12px; min-width: 50px; font-size: 0.58rem; }
+            .nav-item i { font-size: 0.9rem; }
+            
+            .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+            .health-grid { grid-template-columns: 1fr; }
+            
+            .modal { border-radius: var(--radius); }
+            .modal-head { padding: 12px 14px; }
+            .modal-body { padding: 14px; }
+        }
+        
+        @media (max-width: 360px) {
+            .main { padding: 10px; }
+            .glass-card { padding: 12px; }
+            .email-text { font-size: 0.7rem; }
+            .btn { padding: 7px 10px; font-size: 0.68rem; }
+            .nav-item { padding: 5px 10px; min-width: 44px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-envelope-open"></i></div>
+                <span>Driftz</span>
+            </a>
+            <div class="api-pill" id="apiPill">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Temporary -->
+        <div class="section active" id="sec-temp">
+            <div class="page-header">
+                <h1 class="page-title">Temporary Email</h1>
+                <p class="page-desc">Generate disposable email addresses that auto-expire after 1 hour</p>
+            </div>
+            
+            <div class="glass-card glow">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-bolt"></i> Generate Email</div>
+                </div>
+                <div class="email-display">
+                    <div class="email-text placeholder" id="tempEmail">Tap generate to create a temporary email</div>
+                    <div style="display:flex;gap:5px;flex-shrink:0;margin-top:2px;">
+                        <button class="btn-icon" id="btnCopy" disabled title="Copy"><i class="fas fa-copy"></i></button>
+                        <button class="btn-icon" id="btnRefresh" disabled title="New"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="btnGenerate"><i class="fas fa-magic"></i> Generate</button>
+                    <button class="btn btn-secondary" id="btnCheck" disabled><i class="fas fa-inbox"></i> Inbox</button>
+                </div>
+                <div class="timer-box" id="timerBox" style="display:none;">
+                    <i class="fas fa-hourglass-half" style="color:var(--accent);font-size:0.72rem;"></i>
+                    <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+                    <div class="timer-text" id="timerText">60:00</div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-inbox"></i> Inbox</div>
+                    <button class="btn-icon" id="btnReload" disabled title="Refresh"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="email-list" id="tempList">
+                    <div class="empty">
+                        <i class="fas fa-inbox"></i>
+                        <h4>Inbox empty</h4>
+                        <p>Generate an email to start receiving messages</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Permanent -->
+        <div class="section" id="sec-perm">
+            <div class="page-header">
+                <h1 class="page-title">Permanent Inbox</h1>
+                <p class="page-desc">Manage emails at permanent addresses with optional password protection</p>
+            </div>
+            
+            <div class="grid-2">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fas fa-search"></i> Check Inbox</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="permEmail" placeholder="user@driftz.net">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password (if locked)</label>
+                        <input type="password" class="form-input" id="permPass" placeholder="Optional">
+                    </div>
+                    <button class="btn btn-primary" id="btnPermCheck" style="width:100%;"><i class="fas fa-search"></i> Check Emails</button>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fas fa-shield-alt"></i> Lock Inbox</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="lockEmail" placeholder="user@driftz.net">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password (min 8 chars)</label>
+                        <input type="password" class="form-input" id="lockPass" placeholder="Set password">
+                    </div>
+                    <button class="btn btn-primary" id="btnLock" style="width:100%;"><i class="fas fa-lock"></i> Lock Inbox ($0.40)</button>
+                    <div style="margin-top:10px;padding:8px;background:rgba(245,158,11,0.05);border-radius:var(--radius-sm);border:1px solid rgba(245,158,11,0.1);">
+                        <span style="font-size:0.72rem;color:var(--warning);"><i class="fas fa-info-circle" style="margin-right:4px;"></i>Crypto payment via NOWPayments required</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card" id="permCard" style="display:none;">
+                <div class="card-header">
+                    <div class="card-title" id="permTitle">Inbox</div>
+                    <div style="display:flex;gap:5px;">
+                        <button class="btn btn-danger btn-sm" id="btnDelAll"><i class="fas fa-trash"></i> Delete All</button>
+                        <button class="btn-icon" id="btnPermReload" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                </div>
+                <div class="email-list" id="permList">
+                    <div class="empty">
+                        <i class="fas fa-inbox"></i>
+                        <h4>No emails found</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System -->
+        <div class="section" id="sec-system">
+            <div class="page-header">
+                <h1 class="page-title">System Status</h1>
+                <p class="page-desc">Monitor API health, available domains, and service metrics</p>
+            </div>
+            
+            <div class="health-grid" id="healthGrid">
+                <div class="health-card skeleton" style="height:80px;"></div>
+                <div class="health-card skeleton" style="height:80px;"></div>
+                <div class="health-card skeleton" style="height:80px;"></div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-globe"></i> Available Domains</div>
+                </div>
+                <div class="stats-row" id="domainStats">
+                    <div class="stat skeleton" style="width:55px;height:24px;"></div>
+                    <div class="stat skeleton" style="width:55px;height:24px;"></div>
+                    <div class="stat skeleton" style="width:55px;height:24px;"></div>
+                </div>
+                <div style="margin-bottom:12px;">
+                    <div class="form-label">Public Domains</div>
+                    <div class="domain-list" id="pubDomains">
+                        <span class="skeleton" style="width:70px;height:22px;"></span>
+                        <span class="skeleton" style="width:90px;height:22px;"></span>
+                    </div>
+                </div>
+                <div>
+                    <div class="form-label">Temporary Domains</div>
+                    <div class="domain-list" id="tmpDomains">
+                        <span class="skeleton" style="width:70px;height:22px;"></span>
+                        <span class="skeleton" style="width:90px;height:22px;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Bottom Navbar -->
+    <nav class="navbar-float" id="navbarFloat">
+        <button class="nav-item active" data-tab="temp">
+            <i class="fas fa-bolt"></i>
+            <span>Temporary</span>
+            <div class="nav-indicator"></div>
+        </button>
+        <button class="nav-item" data-tab="perm">
+            <i class="fas fa-lock"></i>
+            <span>Permanent</span>
+            <div class="nav-indicator"></div>
+        </button>
+        <button class="nav-item" data-tab="system">
+            <i class="fas fa-server"></i>
+            <span>System</span>
+            <div class="nav-indicator"></div>
+        </button>
+    </nav>
+
+    <!-- Modal -->
+    <div class="modal-bg" id="modalBg">
+        <div class="modal">
+            <div class="modal-head">
+                <div class="modal-title">Email Details</div>
+                <button class="btn-icon" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-stack" id="toastStack"></div>
+
+    <script>
+    const API = 'https://api.driftz.net';
+    
+    let state = {
+        tempEmail: null,
+        tempExpiry: null,
+        timer: null,
+        permEmail: null,
+        permPass: null,
+    };
+
+    const $ = id => document.getElementById(id);
+    const els = {
+        btnGenerate: $('btnGenerate'),
+        tempEmail: $('tempEmail'),
+        btnCopy: $('btnCopy'),
+        btnRefresh: $('btnRefresh'),
+        btnCheck: $('btnCheck'),
+        timerBox: $('timerBox'),
+        timerFill: $('timerFill'),
+        timerText: $('timerText'),
+        tempList: $('tempList'),
+        btnReload: $('btnReload'),
+        permEmail: $('permEmail'),
+        permPass: $('permPass'),
+        btnPermCheck: $('btnPermCheck'),
+        lockEmail: $('lockEmail'),
+        lockPass: $('lockPass'),
+        btnLock: $('btnLock'),
+        permCard: $('permCard'),
+        permTitle: $('permTitle'),
+        permList: $('permList'),
+        btnDelAll: $('btnDelAll'),
+        btnPermReload: $('btnPermReload'),
+        healthGrid: $('healthGrid'),
+        domainStats: $('domainStats'),
+        pubDomains: $('pubDomains'),
+        tmpDomains: $('tmpDomains'),
+        modalBg: $('modalBg'),
+        modalClose: $('modalClose'),
+        modalBody: $('modalBody'),
+        toastStack: $('toastStack'),
+        statusDot: $('statusDot'),
+        statusText: $('statusText'),
+    };
+
+    // API
+    async function req(path, opts = {}) {
+        const url = `${API}${path}`;
+        const cfg = {
+            headers: { 'Accept': 'application/json', ...(opts.headers || {}) },
+            ...opts,
+        };
+        if (opts.body && typeof opts.body === 'string') cfg.headers['Content-Type'] = 'application/json';
+        try {
+            const r = await fetch(url, cfg);
+            const d = await r.json();
+            if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+            return d;
+        } catch (e) {
+            console.error('API:', e);
+            throw e;
+        }
+    }
+
+    // Toast
+    function toast(msg, type = 'ok') {
+        const t = document.createElement('div');
+        t.className = `toast ${type === 'err' ? 'err' : type === 'warn' ? 'warn' : ''}`;
+        const icons = { ok: 'check', err: 'times', warn: 'exclamation' };
+        t.innerHTML = `<i class="fas fa-${icons[type]}-circle" style="color:var(--${type==='err'?'danger':type==='warn'?'warning':'success'})"></i><span>${msg}</span>`;
+        els.toastStack.appendChild(t);
+        setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(-10px)'; setTimeout(() => t.remove(), 300); }, 3500);
+    }
+
+    // Utils
+    const fmtTime = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    const fmtDate = ts => ts ? new Date(ts*1000).toLocaleString() : '—';
+    const initials = s => (s || '?').charAt(0).toUpperCase();
+
+    // Tabs
+    document.querySelectorAll('.nav-item').forEach(b => {
+        b.addEventListener('click', () => {
+            document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            $(`sec-${b.dataset.tab}`).classList.add('active');
+            if (b.dataset.tab === 'system') loadSystem();
+        });
+    });
+
+    // ===== TEMPORARY =====
+    els.btnGenerate.addEventListener('click', async () => {
+        els.btnGenerate.disabled = true;
+        els.btnGenerate.innerHTML = '<span class="spin"></span> Generate';
+        try {
+            const d = await req('/temp/generate', { method: 'POST' });
+            if (d.success) {
+                state.tempEmail = d.result.address;
+                state.tempExpiry = d.result.expiresAt;
+                els.tempEmail.textContent = state.tempEmail;
+                els.tempEmail.classList.remove('placeholder');
+                els.btnCopy.disabled = false;
+                els.btnRefresh.disabled = false;
+                els.btnCheck.disabled = false;
+                els.btnReload.disabled = false;
+                els.timerBox.style.display = 'flex';
+                startTimer();
+                toast('Email generated');
+                setTimeout(checkTemp, 800);
+            }
+        } catch (e) {
+            toast(e.message || 'Failed to generate', 'err');
+        } finally {
+            els.btnGenerate.disabled = false;
+            els.btnGenerate.innerHTML = '<i class="fas fa-magic"></i> Generate';
+        }
+    });
+
+    els.btnCopy.addEventListener('click', () => {
+        navigator.clipboard.writeText(state.tempEmail).then(() => toast('Copied'));
+    });
+
+    els.btnRefresh.addEventListener('click', () => els.btnGenerate.click());
+    els.btnCheck.addEventListener('click', checkTemp);
+    els.btnReload.addEventListener('click', checkTemp);
+
+    function startTimer() {
+        if (state.timer) clearInterval(state.timer);
+        const total = 3600;
+        state.timer = setInterval(() => {
+            const now = Math.floor(Date.now()/1000);
+            const rem = Math.max(0, state.tempExpiry - now);
+            els.timerFill.style.width = `${(rem/total)*100}%`;
+            els.timerText.textContent = fmtTime(rem);
+            if (rem <= 0) {
+                clearInterval(state.timer);
+                toast('Email expired', 'warn');
+                resetTemp();
+            }
+        }, 1000);
+    }
+
+    function resetTemp() {
+        state.tempEmail = null;
+        state.tempExpiry = null;
+        if (state.timer) clearInterval(state.timer);
+        els.tempEmail.textContent = 'Tap generate to create a temporary email';
+        els.tempEmail.classList.add('placeholder');
+        els.btnCopy.disabled = true;
+        els.btnRefresh.disabled = true;
+        els.btnCheck.disabled = true;
+        els.btnReload.disabled = true;
+        els.timerBox.style.display = 'none';
+        els.tempList.innerHTML = `
+            <div class="empty">
+                <i class="fas fa-inbox"></i>
+                <h4>Inbox empty</h4>
+                <p>Generate an email to start receiving messages</p>
+            </div>`;
+    }
+
+    async function checkTemp() {
+        if (!state.tempEmail) return;
+        els.btnReload.innerHTML = '<span class="spin"></span>';
+        try {
+            const d = await req(`/temp/${encodeURIComponent(state.tempEmail)}?limit=50`);
+            if (d.success) renderList(d.result.items, els.tempList, 'temp');
+        } catch (e) {
+            toast(e.message || 'Failed to load inbox', 'err');
+        } finally {
+            els.btnReload.innerHTML = '<i class="fas fa-sync-alt"></i>';
+        }
+    }
+
+    // ===== PERMANENT =====
+    els.btnPermCheck.addEventListener('click', async () => {
+        const email = els.permEmail.value.trim();
+        if (!email) { toast('Enter email address', 'warn'); return; }
+        state.permEmail = email;
+        state.permPass = els.permPass.value.trim() || null;
+        els.btnPermCheck.disabled = true;
+        els.btnPermCheck.innerHTML = '<span class="spin"></span> Checking...';
+        try {
+            const h = {};
+            if (state.permPass) h['x-inbox-password'] = state.permPass;
+            const d = await req(`/emails/${encodeURIComponent(email)}?limit=50`, { headers: h });
+            if (d.success) {
+                els.permCard.style.display = 'block';
+                els.permTitle.textContent = email;
+                renderList(d.result.items, els.permList, 'perm');
+                toast(`${d.result.items.length} emails found`);
+            }
+        } catch (e) {
+            toast(e.message || 'Failed to fetch inbox', 'err');
+        } finally {
+            els.btnPermCheck.disabled = false;
+            els.btnPermCheck.innerHTML = '<i class="fas fa-search"></i> Check Emails';
+        }
+    });
+
+    els.btnDelAll.addEventListener('click', async () => {
+        if (!state.permEmail || !confirm('Delete all emails? This cannot be undone.')) return;
+        try {
+            const h = {};
+            if (state.permPass) h['x-inbox-password'] = state.permPass;
+            const d = await req(`/emails/${encodeURIComponent(state.permEmail)}`, { method: 'DELETE', headers: h });
+            if (d.success) { toast(`Deleted ${d.result.deletedCount} emails`); els.btnPermCheck.click(); }
+        } catch (e) { toast(e.message || 'Failed to delete', 'err'); }
+    });
+
+    els.btnPermReload.addEventListener('click', () => { if (state.permEmail) els.btnPermCheck.click(); });
+
+    els.btnLock.addEventListener('click', async () => {
+        const email = els.lockEmail.value.trim();
+        const pass = els.lockPass.value.trim();
+        if (!email || !pass) { toast('Fill all fields', 'warn'); return; }
+        if (pass.length < 8) { toast('Password min 8 chars', 'warn'); return; }
+        els.btnLock.disabled = true;
+        els.btnLock.innerHTML = '<span class="spin"></span> Processing...';
+        try {
+            const d = await req('/payments/create-lock-invoice', {
+                method: 'POST',
+                body: JSON.stringify({ emailAddress: email, password: pass }),
+            });
+            if (d.success) {
+                toast('Payment invoice created');
+                window.open(d.result.invoiceUrl, '_blank');
+            }
+        } catch (e) { toast(e.message || 'Failed to create invoice', 'err'); }
+        finally {
+            els.btnLock.disabled = false;
+            els.btnLock.innerHTML = '<i class="fas fa-lock"></i> Lock Inbox ($0.40)';
+        }
+    });
+
+    // ===== RENDER =====
+    function renderList(items, container, type) {
+        if (!items || !items.length) {
+            container.innerHTML = `<div class="empty"><i class="fas fa-inbox"></i><h4>No emails</h4></div>`;
+            return;
+        }
+        container.innerHTML = items.map(e => `
+            <div class="email-item ${e.hasAttachments ? 'has-attach' : ''}" onclick="viewDetail('${e.id}','${type}')">
+                <div class="email-avatar">${initials(e.fromAddress)}</div>
+                <div class="email-info">
+                    <div class="email-sender">${e.fromAddress}</div>
+                    <div class="email-subject">${e.subject || '(No subject)'}</div>
+                </div>
+                <div class="email-meta">
+                    ${e.hasAttachments ? `<span class="attach-badge"><i class="fas fa-paperclip"></i>${e.attachmentCount || ''}</span>` : ''}
+                    <span class="email-time">${fmtDate(e.receivedAt)}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.viewDetail = async function(id, type) {
+        els.modalBg.classList.add('active');
+        els.modalBody.innerHTML = '<div class="empty"><span class="spin" style="width:28px;height:28px;"></span></div>';
+        try {
+            let path, h = {};
+            if (type === 'temp') {
+                path = `/temp/${encodeURIComponent(state.tempEmail)}/${id}`;
+            } else {
+                path = `/inbox/${id}`;
+                if (state.permPass) h['x-inbox-password'] = state.permPass;
+            }
+            const d = await req(path, { headers: h });
+            if (!d.success) throw new Error('Failed');
+            const e = d.result;
+            
+            let attachHtml = '';
+            if (e.hasAttachments && e.attachmentCount > 0) {
+                try {
+                    const a = await req(`/attachments/email/${id}`, { headers: h });
+                    if (a.success && a.result.length) {
+                        attachHtml = `
+                            <div style="margin-top:14px;">
+                                <div class="form-label"><i class="fas fa-paperclip" style="margin-right:4px;"></i>Attachments (${a.result.length})</div>
+                                <div class="attach-list">
+                                    ${a.result.map(at => `
+                                        <div class="attach-chip" onclick="dlAttach('${at.id}','${at.filename}')">
+                                            <i class="fas fa-file"></i>
+                                            <span>${at.filename}</span>
+                                            <span style="color:var(--text-muted);font-size:0.7rem;">${(at.size/1024).toFixed(1)}KB</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>`;
+                    }
+                } catch (x) { console.log('attach err', x); }
+            }
+            
+            els.modalBody.innerHTML = `
+                <div class="detail-subject">${e.subject || '(No subject)'}</div>
+                <div class="detail-meta">
+                    <span><i class="fas fa-user"></i> ${e.fromAddress}</span>
+                    <span><i class="fas fa-envelope"></i> ${e.toAddress}</span>
+                    <span><i class="fas fa-clock"></i> ${fmtDate(e.receivedAt)}</span>
+                </div>
+                <div class="detail-body"><pre>${e.textContent || e.htmlContent || '(No content)'}</pre></div>
+                ${attachHtml}
+                <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:8px;">
+                    ${type === 'perm' ? `<button class="btn btn-danger btn-sm" onclick="delEmail('${id}')"><i class="fas fa-trash"></i> Delete</button>` : ''}
+                </div>
+            `;
+        } catch (e) {
+            els.modalBody.innerHTML = `<div class="empty"><i class="fas fa-exclamation-circle" style="color:var(--danger);"></i><h4>Failed to load</h4><p>${e.message}</p></div>`;
+        }
+    };
+
+    window.dlAttach = function(id, name) {
+        const a = document.createElement('a');
+        a.href = `${API}/attachments/${id}`;
+        a.download = name;
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast('Downloading...');
+    };
+
+    window.delEmail = async function(id) {
+        if (!confirm('Delete this email?')) return;
+        try {
+            const h = {};
+            if (state.permPass) h['x-inbox-password'] = state.permPass;
+            await req(`/inbox/${id}`, { method: 'DELETE', headers: h });
+            toast('Email deleted');
+            els.modalBg.classList.remove('active');
+            els.btnPermCheck.click();
+        } catch (e) { toast(e.message || 'Failed to delete', 'err'); }
+    };
+
+    els.modalClose.addEventListener('click', () => els.modalBg.classList.remove('active'));
+    els.modalBg.addEventListener('click', e => { if (e.target === els.modalBg) els.modalBg.classList.remove('active'); });
+
+    // ===== SYSTEM =====
+    async function loadSystem() {
+        try {
+            const d = await req('/health');
+            const r = d.result, s = r.services;
+            els.statusDot.className = `status-dot ${r.status}`;
+            els.statusText.textContent = r.status.toUpperCase();
+            els.healthGrid.innerHTML = `
+                <div class="health-card ${r.status}">
+                    <i class="fas fa-heartbeat"></i>
+                    <div class="health-name">${r.status.toUpperCase()}</div>
+                    <div class="health-val">Overall Status</div>
+                </div>
+                <div class="health-card ${s.d1.status}">
+                    <i class="fas fa-database"></i>
+                    <div class="health-name">${s.d1.status.toUpperCase()}</div>
+                    <div class="health-val">D1 Database ${s.d1.latencyMs}ms</div>
+                </div>
+                <div class="health-card ${s.r2.status}">
+                    <i class="fas fa-cloud"></i>
+                    <div class="health-name">${s.r2.status.toUpperCase()}</div>
+                    <div class="health-val">R2 Storage ${s.r2.latencyMs}ms</div>
+                </div>
+            `;
+        } catch (e) {
+            els.statusDot.className = 'status-dot error';
+            els.statusText.textContent = 'OFFLINE';
+            els.healthGrid.innerHTML = `
+                <div class="health-card error" style="grid-column:1/-1;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="health-name">API UNREACHABLE</div>
+                    <div class="health-val">${e.message}</div>
+                </div>`;
+        }
+        
+        try {
+            const d = await req('/domains');
+            const r = d.result;
+            els.domainStats.innerHTML = `
+                <div class="stat"><span class="stat-num">${r.stats.public}</span><span class="stat-label">Public</span></div>
+                <div class="stat"><span class="stat-num">${r.stats.temp}</span><span class="stat-label">Temp</span></div>
+                <div class="stat"><span class="stat-num">${r.stats.private}</span><span class="stat-label">Private</span></div>
+            `;
+            els.pubDomains.innerHTML = r.public.map(x => `<span class="domain-chip">${x}</span>`).join('');
+            els.tmpDomains.innerHTML = r.temp.map(x => `<span class="domain-chip">${x}</span>`).join('');
+        } catch (e) {
+            els.domainStats.innerHTML = '<span style="color:var(--danger);font-size:0.75rem;">Failed to load domains</span>';
+        }
+    }
+
+    // Auto poll temp inbox
+    setInterval(() => {
+        if (state.tempEmail && document.getElementById('sec-temp').classList.contains('active')) {
+            checkTemp();
+        }
+    }, 30000);
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        loadSystem();
+    });
+    </script>
+</body>
+</html>
