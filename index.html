@@ -592,8 +592,30 @@
         .modal-title { font-weight: 600; font-size: 0.9rem; }
         
         .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+
+        /* Email Detail - FIXED */
+        .detail-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
         
-        .detail-subject { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+        .detail-subject { 
+            font-size: 1rem; 
+            font-weight: 700; 
+            flex: 1;
+            line-height: 1.3;
+        }
+        
+        .detail-time {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
         .detail-meta {
             display: flex;
             flex-wrap: wrap;
@@ -607,7 +629,59 @@
         .detail-meta span { display: flex; align-items: center; gap: 4px; }
         .detail-meta i { color: var(--text-muted); font-size: 0.7rem; }
         
-        .detail-body {
+        /* Toggle TXT/HTML */
+        .view-toggle {
+            display: flex;
+            gap: 0;
+            margin-bottom: 12px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            width: fit-content;
+        }
+        
+        .view-toggle-btn {
+            padding: 5px 14px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .view-toggle-btn.active {
+            background: rgba(99,102,241,0.2);
+            color: var(--primary);
+            border: 1px solid rgba(99,102,241,0.3);
+        }
+        
+        .view-toggle-btn:not(.active):hover {
+            color: var(--text-secondary);
+        }
+
+        /* HTML Content iframe */
+        .email-html-frame {
+            width: 100%;
+            min-height: 200px;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            background: white;
+            overflow: hidden;
+        }
+        
+        .email-html-frame iframe {
+            width: 100%;
+            border: none;
+            background: white;
+        }
+        
+        /* TXT Content */
+        .detail-body-txt {
             background: rgba(0,0,0,0.2);
             border: 1px solid var(--glass-border);
             border-radius: var(--radius);
@@ -616,9 +690,11 @@
             line-height: 1.6;
             color: var(--text-secondary);
             word-break: break-word;
+            white-space: pre-wrap;
+            font-family: 'Inter', sans-serif;
         }
-        .detail-body pre { white-space: pre-wrap; word-wrap: break-word; font-family: 'Inter', sans-serif; margin: 0; }
         
+        /* Attachments */
         .attach-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
         .attach-chip {
             display: flex;
@@ -741,6 +817,10 @@
             .modal { border-radius: var(--radius); }
             .modal-head { padding: 12px 14px; }
             .modal-body { padding: 14px; }
+            
+            .detail-subject { font-size: 0.9rem; }
+            .detail-header-row { flex-direction: column; gap: 4px; }
+            .detail-time { font-size: 0.65rem; }
         }
         
         @media (max-width: 360px) {
@@ -960,6 +1040,7 @@
         timer: null,
         permEmail: null,
         permPass: null,
+        currentEmailDetail: null, // store current email for toggle
     };
 
     const $ = id => document.getElementById(id);
@@ -1208,6 +1289,7 @@
         `).join('');
     }
 
+    // ===== EMAIL DETAIL - FIXED =====
     window.viewDetail = async function(id, type) {
         els.modalBg.classList.add('active');
         els.modalBody.innerHTML = '<div class="empty"><span class="spin" style="width:28px;height:28px;"></span></div>';
@@ -1223,11 +1305,16 @@
             if (!d.success) throw new Error('Failed');
             const e = d.result;
             
+            // Store for toggle
+            state.currentEmailDetail = { data: e, type: type, id: id, headers: h };
+            
             let attachHtml = '';
+            let attachments = [];
             if (e.hasAttachments && e.attachmentCount > 0) {
                 try {
                     const a = await req(`/attachments/email/${id}`, { headers: h });
                     if (a.success && a.result.length) {
+                        attachments = a.result;
                         attachHtml = `
                             <div style="margin-top:14px;">
                                 <div class="form-label"><i class="fas fa-paperclip" style="margin-right:4px;"></i>Attachments (${a.result.length})</div>
@@ -1245,23 +1332,154 @@
                 } catch (x) { console.log('attach err', x); }
             }
             
+            // Determine if HTML content exists
+            const hasHtml = e.htmlContent && e.htmlContent.trim().length > 0;
+            const hasText = e.textContent && e.textContent.trim().length > 0;
+            
+            // Build toggle buttons if both exist
+            let toggleHtml = '';
+            if (hasHtml && hasText) {
+                toggleHtml = `
+                    <div class="view-toggle">
+                        <button class="view-toggle-btn active" id="btnViewHtml" onclick="switchView('html')">HTML</button>
+                        <button class="view-toggle-btn" id="btnViewTxt" onclick="switchView('txt')">TXT</button>
+                    </div>
+                `;
+            }
+            
+            // Build HTML content (iframe for sandboxed rendering)
+            let htmlViewHtml = '';
+            if (hasHtml) {
+                // Sanitize and prepare HTML for iframe
+                const sanitizedHtml = sanitizeHtml(e.htmlContent);
+                htmlViewHtml = `
+                    <div id="view-html" class="email-content-view" style="display:block;">
+                        <div class="email-html-frame">
+                            <iframe id="htmlFrame" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" 
+                                    style="width:100%;min-height:300px;border:none;background:white;"></iframe>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Build TXT content
+            let txtViewHtml = '';
+            if (hasText || !hasHtml) {
+                const content = e.textContent || e.htmlContent || '(No content)';
+                txtViewHtml = `
+                    <div id="view-txt" class="email-content-view" style="display:${hasHtml ? 'none' : 'block'};">
+                        <div class="detail-body-txt">${escapeHtml(content)}</div>
+                    </div>
+                `;
+            }
+            
             els.modalBody.innerHTML = `
-                <div class="detail-subject">${e.subject || '(No subject)'}</div>
+                <div class="detail-header-row">
+                    <div class="detail-subject">${e.subject || '(No subject)'}</div>
+                    <div class="detail-time">${fmtDate(e.receivedAt)}</div>
+                </div>
                 <div class="detail-meta">
                     <span><i class="fas fa-user"></i> ${e.fromAddress}</span>
                     <span><i class="fas fa-envelope"></i> ${e.toAddress}</span>
-                    <span><i class="fas fa-clock"></i> ${fmtDate(e.receivedAt)}</span>
                 </div>
-                <div class="detail-body"><pre>${e.textContent || e.htmlContent || '(No content)'}</pre></div>
+                ${toggleHtml}
+                ${htmlViewHtml}
+                ${txtViewHtml}
                 ${attachHtml}
                 <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:8px;">
                     ${type === 'perm' ? `<button class="btn btn-danger btn-sm" onclick="delEmail('${id}')"><i class="fas fa-trash"></i> Delete</button>` : ''}
                 </div>
             `;
+            
+            // Inject HTML into iframe after render
+            if (hasHtml) {
+                setTimeout(() => {
+                    const frame = document.getElementById('htmlFrame');
+                    if (frame) {
+                        const doc = frame.contentDocument || frame.contentWindow.document;
+                        doc.open();
+                        doc.write(`
+                            <!DOCTYPE html>
+                            <html>
+                            <head>
+                                <meta charset="UTF-8">
+                                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                <style>
+                                    body { 
+                                        margin: 0; 
+                                        padding: 12px; 
+                                        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                                        font-size: 14px;
+                                        line-height: 1.5;
+                                        color: #333;
+                                        background: white;
+                                        word-wrap: break-word;
+                                        overflow-wrap: break-word;
+                                    }
+                                    img { max-width: 100%; height: auto; }
+                                    table { max-width: 100%; }
+                                    a { color: #6366f1; }
+                                    pre { white-space: pre-wrap; word-wrap: break-word; }
+                                </style>
+                            </head>
+                            <body>${sanitizedHtml}</body>
+                            </html>
+                        `);
+                        doc.close();
+                        // Auto-resize iframe
+                        setTimeout(() => {
+                            try {
+                                frame.style.height = (doc.body.scrollHeight + 20) + 'px';
+                            } catch(err) {}
+                        }, 500);
+                    }
+                }, 100);
+            }
+            
         } catch (e) {
             els.modalBody.innerHTML = `<div class="empty"><i class="fas fa-exclamation-circle" style="color:var(--danger);"></i><h4>Failed to load</h4><p>${e.message}</p></div>`;
         }
     };
+
+    // Toggle between HTML and TXT view
+    window.switchView = function(mode) {
+        const btnHtml = document.getElementById('btnViewHtml');
+        const btnTxt = document.getElementById('btnViewTxt');
+        const viewHtml = document.getElementById('view-html');
+        const viewTxt = document.getElementById('view-txt');
+        
+        if (mode === 'html') {
+            if (btnHtml) btnHtml.classList.add('active');
+            if (btnTxt) btnTxt.classList.remove('active');
+            if (viewHtml) viewHtml.style.display = 'block';
+            if (viewTxt) viewTxt.style.display = 'none';
+        } else {
+            if (btnHtml) btnHtml.classList.remove('active');
+            if (btnTxt) btnTxt.classList.add('active');
+            if (viewHtml) viewHtml.style.display = 'none';
+            if (viewTxt) viewTxt.style.display = 'block';
+        }
+    };
+
+    // Sanitize HTML content (basic)
+    function sanitizeHtml(html) {
+        if (!html) return '';
+        // Remove script tags and event handlers
+        let cleaned = html
+            .replace(/<<script\b[^<<]*(?:(?!<\/script>)<<[^<<]*)*<<\/script>/gi, '')
+            .replace(/<<script[^>]*>[\s\S]*?<\/script>/gi, '')
+            .replace(/javascript:/gi, 'disabled-javascript:')
+            .replace(/on\w+\s*=\s*["'][^"']*["']/gi, '');
+        return cleaned;
+    }
+
+    // Escape HTML for text display
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
 
     window.dlAttach = function(id, name) {
         const a = document.createElement('a');
