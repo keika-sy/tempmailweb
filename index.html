@@ -46,7 +46,6 @@
             padding-bottom: calc(var(--nav-height) + var(--nav-gap) + 16px);
         }
 
-        /* Animated Background */
         .bg-orbs {
             position: fixed;
             inset: 0;
@@ -73,7 +72,6 @@
             66% { transform: translate(-20px, 20px) scale(0.9); }
         }
 
-        /* Header */
         .app-header {
             position: sticky;
             top: 0;
@@ -140,7 +138,6 @@
         .status-dot.degraded { background: var(--warning); box-shadow: 0 0 6px var(--warning); }
         .status-dot.error { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
 
-        /* Floating Bottom Navbar */
         .navbar-float {
             position: fixed;
             bottom: var(--nav-gap);
@@ -233,7 +230,6 @@
             opacity: 1;
         }
 
-        /* Main Content */
         .main {
             max-width: 720px;
             margin: 0 auto;
@@ -262,7 +258,6 @@
             line-height: 1.4;
         }
 
-        /* Glass Cards */
         .glass-card {
             background: var(--glass);
             backdrop-filter: blur(20px) saturate(150%);
@@ -312,7 +307,6 @@
         
         .card-title i { color: var(--primary); font-size: 0.78rem; }
 
-        /* Email Display */
         .email-display {
             display: flex;
             align-items: flex-start;
@@ -338,7 +332,6 @@
         
         .email-text.placeholder { color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 0.78rem; }
 
-        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -400,7 +393,6 @@
         .btn-icon:hover:not(:disabled) { background: rgba(99,102,241,0.1); color: var(--primary); border-color: rgba(99,102,241,0.3); box-shadow: 0 0 15px var(--primary-glow); }
         .btn-icon:disabled { opacity: 0.3; cursor: not-allowed; }
 
-        /* Timer */
         .timer-box {
             display: flex;
             align-items: center;
@@ -416,7 +408,6 @@
         .timer-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 2px; transition: width 1s linear; box-shadow: 0 0 8px var(--accent-glow); }
         .timer-text { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); min-width: 42px; text-align: right; }
 
-        /* Email List */
         .email-list { display: flex; flex-direction: column; gap: 6px; }
         
         .email-item {
@@ -467,13 +458,11 @@
             font-weight: 500;
         }
 
-        /* Empty */
         .empty { text-align: center; padding: 32px 16px; color: var(--text-muted); }
         .empty i { font-size: 1.6rem; margin-bottom: 8px; display: block; opacity: 0.3; }
         .empty h4 { color: var(--text-secondary); font-size: 0.82rem; margin-bottom: 2px; font-weight: 500; }
         .empty p { font-size: 0.72rem; }
 
-        /* Form */
         .form-group { margin-bottom: 12px; }
         .form-label {
             display: block;
@@ -498,10 +487,8 @@
         .form-input:focus { outline: none; border-color: rgba(99,102,241,0.4); box-shadow: 0 0 0 3px rgba(99,102,241,0.08); }
         .form-input::placeholder { color: var(--text-muted); }
 
-        /* Grid */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-        /* Health */
         .health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
         
         .health-card {
@@ -521,7 +508,6 @@
         .health-name { font-size: 0.72rem; font-weight: 600; color: var(--text); }
         .health-val { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
 
-        /* Domain tags */
         .domain-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
         .domain-chip {
             padding: 4px 8px;
@@ -535,13 +521,11 @@
         }
         .domain-chip:hover { border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.05); color: var(--text); }
 
-        /* Stats */
         .stats-row { display: flex; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
         .stat { display: flex; align-items: baseline; gap: 4px; }
         .stat-num { font-weight: 700; font-size: 1rem; color: var(--text); }
         .stat-label { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
-        /* Modal */
         .modal-bg {
             position: fixed;
             inset: 0;
@@ -593,7 +577,6 @@
         
         .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
 
-        /* Email Detail - FIXED */
         .detail-header-row {
             display: flex;
             align-items: flex-start;
@@ -629,7 +612,6 @@
         .detail-meta span { display: flex; align-items: center; gap: 4px; }
         .detail-meta i { color: var(--text-muted); font-size: 0.7rem; }
         
-        /* Toggle TXT/HTML */
         .view-toggle {
             display: flex;
             gap: 0;
@@ -664,7 +646,6 @@
             color: var(--text-secondary);
         }
 
-        /* HTML Content iframe */
         .email-html-frame {
             width: 100%;
             min-height: 200px;
@@ -680,7 +661,6 @@
             background: white;
         }
         
-        /* TXT Content */
         .detail-body-txt {
             background: rgba(0,0,0,0.2);
             border: 1px solid var(--glass-border);
@@ -694,7 +674,6 @@
             font-family: 'Inter', sans-serif;
         }
         
-        /* Attachments */
         .attach-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
         .attach-chip {
             display: flex;
@@ -710,7 +689,6 @@
         }
         .attach-chip:hover { border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.08); }
 
-        /* Toast */
         .toast-stack {
             position: fixed;
             top: 60px;
@@ -744,7 +722,6 @@
             to { transform: translateY(0); opacity: 1; }
         }
 
-        /* Spinner */
         .spin {
             display: inline-block;
             width: 12px;
@@ -756,7 +733,6 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* Skeleton */
         .skeleton {
             background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.02) 75%);
             background-size: 200% 100%;
@@ -768,56 +744,43 @@
             100% { background-position: -200% 0; }
         }
 
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
 
-        /* Section */
         .section { display: none; }
         .section.active { display: block; animation: fade 0.3s ease; }
         @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* === MOBILE OPTIMIZATIONS === */
         @media (max-width: 480px) {
             .main { padding: 12px; }
             .page-title { font-size: 1.1rem; }
             .page-desc { font-size: 0.72rem; }
-            
             .glass-card { padding: 14px; margin-bottom: 10px; border-radius: var(--radius); }
             .card-header { margin-bottom: 10px; }
             .card-title { font-size: 0.78rem; }
-            
             .email-display { padding: 10px 12px; }
             .email-text { font-size: 0.75rem; line-height: 1.4; }
-            
             .btn { padding: 8px 12px; font-size: 0.72rem; }
             .btn-icon { width: 30px; height: 30px; font-size: 0.7rem; }
-            
             .timer-box { padding: 8px 10px; }
             .timer-text { font-size: 0.7rem; }
-            
             .email-item { padding: 8px 10px; }
             .email-avatar { width: 28px; height: 28px; font-size: 0.7rem; }
             .email-sender { font-size: 0.75rem; }
             .email-subject { font-size: 0.68rem; }
-            
             .empty { padding: 24px 12px; }
             .empty i { font-size: 1.4rem; }
             .empty h4 { font-size: 0.78rem; }
-            
             .navbar-float { padding: 4px; }
             .nav-item { padding: 6px 12px; min-width: 50px; font-size: 0.58rem; }
             .nav-item i { font-size: 0.9rem; }
-            
             .grid-2 { grid-template-columns: 1fr; gap: 10px; }
             .health-grid { grid-template-columns: 1fr; }
-            
             .modal { border-radius: var(--radius); }
             .modal-head { padding: 12px 14px; }
             .modal-body { padding: 14px; }
-            
             .detail-subject { font-size: 0.9rem; }
             .detail-header-row { flex-direction: column; gap: 4px; }
             .detail-time { font-size: 0.65rem; }
@@ -839,7 +802,6 @@
         <div class="orb orb-3"></div>
     </div>
 
-    <!-- Header -->
     <header class="app-header">
         <div class="header-inner">
             <a href="#" class="logo">
@@ -853,9 +815,7 @@
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="main">
-        <!-- Temporary -->
         <div class="section active" id="sec-temp">
             <div class="page-header">
                 <h1 class="page-title">Temporary Email</h1>
@@ -865,6 +825,7 @@
             <div class="glass-card glow">
                 <div class="card-header">
                     <div class="card-title"><i class="fas fa-bolt"></i> Generate Email</div>
+                    <button class="btn-icon" id="btnClearStorage" title="Clear saved data"><i class="fas fa-trash-alt"></i></button>
                 </div>
                 <div class="email-display">
                     <div class="email-text placeholder" id="tempEmail">Tap generate to create a temporary email</div>
@@ -899,7 +860,6 @@
             </div>
         </div>
 
-        <!-- Permanent -->
         <div class="section" id="sec-perm">
             <div class="page-header">
                 <h1 class="page-title">Permanent Inbox</h1>
@@ -958,7 +918,6 @@
             </div>
         </div>
 
-        <!-- System -->
         <div class="section" id="sec-system">
             <div class="page-header">
                 <h1 class="page-title">System Status</h1>
@@ -998,7 +957,6 @@
         </div>
     </main>
 
-    <!-- Floating Bottom Navbar -->
     <nav class="navbar-float" id="navbarFloat">
         <button class="nav-item active" data-tab="temp">
             <i class="fas fa-bolt"></i>
@@ -1017,7 +975,6 @@
         </button>
     </nav>
 
-    <!-- Modal -->
     <div class="modal-bg" id="modalBg">
         <div class="modal">
             <div class="modal-head">
@@ -1028,11 +985,11 @@
         </div>
     </div>
 
-    <!-- Toast -->
     <div class="toast-stack" id="toastStack"></div>
 
     <script>
     const API = 'https://api.driftz.net';
+    const LS_KEY = 'driftz_state_v2';
     
     let state = {
         tempEmail: null,
@@ -1040,12 +997,16 @@
         timer: null,
         permEmail: null,
         permPass: null,
-        currentEmailDetail: null, // store current email for toggle
+        currentEmailDetail: null,
+        tempInbox: [],
+        permInbox: [],
+        lastTab: 'temp',
     };
 
     const $ = id => document.getElementById(id);
     const els = {
         btnGenerate: $('btnGenerate'),
+        btnClearStorage: $('btnClearStorage'),
         tempEmail: $('tempEmail'),
         btnCopy: $('btnCopy'),
         btnRefresh: $('btnRefresh'),
@@ -1078,7 +1039,69 @@
         statusText: $('statusText'),
     };
 
-    // API
+    // ===== LOCALSTORAGE =====
+    function saveState() {
+        const toSave = {
+            tempEmail: state.tempEmail,
+            tempExpiry: state.tempExpiry,
+            permEmail: state.permEmail,
+            permPass: state.permPass,
+            tempInbox: state.tempInbox,
+            permInbox: state.permInbox,
+            lastTab: state.lastTab,
+            savedAt: Date.now(),
+        };
+        try {
+            localStorage.setItem(LS_KEY, JSON.stringify(toSave));
+        } catch (e) {
+            console.warn('Failed to save state:', e);
+        }
+    }
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(LS_KEY);
+            if (!raw) return false;
+            const saved = JSON.parse(raw);
+            
+            // Check if temp email expired
+            if (saved.tempExpiry) {
+                const now = Math.floor(Date.now() / 1000);
+                if (saved.tempExpiry <= now) {
+                    saved.tempEmail = null;
+                    saved.tempExpiry = null;
+                    saved.tempInbox = [];
+                }
+            }
+            
+            if (saved.tempEmail) state.tempEmail = saved.tempEmail;
+            if (saved.tempExpiry) state.tempExpiry = saved.tempExpiry;
+            if (saved.permEmail) state.permEmail = saved.permEmail;
+            if (saved.permPass) state.permPass = saved.permPass;
+            if (saved.tempInbox) state.tempInbox = saved.tempInbox;
+            if (saved.permInbox) state.permInbox = saved.permInbox;
+            if (saved.lastTab) state.lastTab = saved.lastTab;
+            
+            return true;
+        } catch (e) {
+            console.warn('Failed to load state:', e);
+            return false;
+        }
+    }
+
+    function clearSavedState() {
+        localStorage.removeItem(LS_KEY);
+        state.tempEmail = null;
+        state.tempExpiry = null;
+        state.tempInbox = [];
+        state.permEmail = null;
+        state.permPass = null;
+        state.permInbox = [];
+        resetTempUI();
+        toast('Saved data cleared');
+    }
+
+    // ===== API =====
     async function req(path, opts = {}) {
         const url = `${API}${path}`;
         const cfg = {
@@ -1097,31 +1120,87 @@
         }
     }
 
-    // Toast
+    // ===== TOAST =====
     function toast(msg, type = 'ok') {
         const t = document.createElement('div');
         t.className = `toast ${type === 'err' ? 'err' : type === 'warn' ? 'warn' : ''}`;
         const icons = { ok: 'check', err: 'times', warn: 'exclamation' };
-        t.innerHTML = `<i class="fas fa-${icons[type]}-circle" style="color:var(--${type==='err'?'danger':type==='warn'?'warning':'success'})"></i><span>${msg}</span>`;
+        t.innerHTML = `<i class="fas fa-${icons[type]}-circle" style="color:var(--${type==='err'?'danger':type==='warn'?'warning':'success'});"></i><span>${msg}</span>`;
         els.toastStack.appendChild(t);
         setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(-10px)'; setTimeout(() => t.remove(), 300); }, 3500);
     }
 
-    // Utils
+    // ===== UTILS =====
     const fmtTime = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
     const fmtDate = ts => ts ? new Date(ts*1000).toLocaleString() : '—';
     const initials = s => (s || '?').charAt(0).toUpperCase();
 
-    // Tabs
+    // ===== TABS =====
     document.querySelectorAll('.nav-item').forEach(b => {
         b.addEventListener('click', () => {
             document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
             b.classList.add('active');
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             $(`sec-${b.dataset.tab}`).classList.add('active');
+            state.lastTab = b.dataset.tab;
+            saveState();
             if (b.dataset.tab === 'system') loadSystem();
         });
     });
+
+    // ===== RESTORE UI FROM STATE =====
+    function restoreTempUI() {
+        if (!state.tempEmail || !state.tempExpiry) return;
+        
+        const now = Math.floor(Date.now() / 1000);
+        const rem = Math.max(0, state.tempExpiry - now);
+        
+        if (rem <= 0) {
+            resetTempUI();
+            return;
+        }
+        
+        els.tempEmail.textContent = state.tempEmail;
+        els.tempEmail.classList.remove('placeholder');
+        els.btnCopy.disabled = false;
+        els.btnRefresh.disabled = false;
+        els.btnCheck.disabled = false;
+        els.btnReload.disabled = false;
+        els.timerBox.style.display = 'flex';
+        
+        if (state.tempInbox && state.tempInbox.length > 0) {
+            renderList(state.tempInbox, els.tempList, 'temp');
+        }
+        
+        startTimer();
+    }
+
+    function restorePermUI() {
+        if (!state.permEmail) return;
+        
+        els.permEmail.value = state.permEmail;
+        if (state.permPass) els.permPass.value = state.permPass;
+        
+        if (state.permInbox && state.permInbox.length > 0) {
+            els.permCard.style.display = 'block';
+            els.permTitle.textContent = state.permEmail;
+            renderList(state.permInbox, els.permList, 'perm');
+        }
+    }
+
+    function restoreTab() {
+        if (state.lastTab && state.lastTab !== 'temp') {
+            document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            
+            const tabBtn = document.querySelector(`.nav-item[data-tab="${state.lastTab}"]`);
+            if (tabBtn) {
+                tabBtn.classList.add('active');
+                $(`sec-${state.lastTab}`).classList.add('active');
+                if (state.lastTab === 'system') loadSystem();
+            }
+        }
+    }
 
     // ===== TEMPORARY =====
     els.btnGenerate.addEventListener('click', async () => {
@@ -1132,6 +1211,8 @@
             if (d.success) {
                 state.tempEmail = d.result.address;
                 state.tempExpiry = d.result.expiresAt;
+                state.tempInbox = [];
+                
                 els.tempEmail.textContent = state.tempEmail;
                 els.tempEmail.classList.remove('placeholder');
                 els.btnCopy.disabled = false;
@@ -1139,7 +1220,9 @@
                 els.btnCheck.disabled = false;
                 els.btnReload.disabled = false;
                 els.timerBox.style.display = 'flex';
+                
                 startTimer();
+                saveState();
                 toast('Email generated');
                 setTimeout(checkTemp, 800);
             }
@@ -1158,6 +1241,7 @@
     els.btnRefresh.addEventListener('click', () => els.btnGenerate.click());
     els.btnCheck.addEventListener('click', checkTemp);
     els.btnReload.addEventListener('click', checkTemp);
+    els.btnClearStorage.addEventListener('click', clearSavedState);
 
     function startTimer() {
         if (state.timer) clearInterval(state.timer);
@@ -1169,16 +1253,19 @@
             els.timerText.textContent = fmtTime(rem);
             if (rem <= 0) {
                 clearInterval(state.timer);
+                state.timer = null;
                 toast('Email expired', 'warn');
-                resetTemp();
+                resetTempUI();
+                saveState();
             }
         }, 1000);
     }
 
-    function resetTemp() {
+    function resetTempUI() {
         state.tempEmail = null;
         state.tempExpiry = null;
-        if (state.timer) clearInterval(state.timer);
+        state.tempInbox = [];
+        if (state.timer) { clearInterval(state.timer); state.timer = null; }
         els.tempEmail.textContent = 'Tap generate to create a temporary email';
         els.tempEmail.classList.add('placeholder');
         els.btnCopy.disabled = true;
@@ -1199,7 +1286,11 @@
         els.btnReload.innerHTML = '<span class="spin"></span>';
         try {
             const d = await req(`/temp/${encodeURIComponent(state.tempEmail)}?limit=50`);
-            if (d.success) renderList(d.result.items, els.tempList, 'temp');
+            if (d.success) {
+                state.tempInbox = d.result.items || [];
+                renderList(state.tempInbox, els.tempList, 'temp');
+                saveState();
+            }
         } catch (e) {
             toast(e.message || 'Failed to load inbox', 'err');
         } finally {
@@ -1220,9 +1311,11 @@
             if (state.permPass) h['x-inbox-password'] = state.permPass;
             const d = await req(`/emails/${encodeURIComponent(email)}?limit=50`, { headers: h });
             if (d.success) {
+                state.permInbox = d.result.items || [];
                 els.permCard.style.display = 'block';
                 els.permTitle.textContent = email;
-                renderList(d.result.items, els.permList, 'perm');
+                renderList(state.permInbox, els.permList, 'perm');
+                saveState();
                 toast(`${d.result.items.length} emails found`);
             }
         } catch (e) {
@@ -1239,7 +1332,12 @@
             const h = {};
             if (state.permPass) h['x-inbox-password'] = state.permPass;
             const d = await req(`/emails/${encodeURIComponent(state.permEmail)}`, { method: 'DELETE', headers: h });
-            if (d.success) { toast(`Deleted ${d.result.deletedCount} emails`); els.btnPermCheck.click(); }
+            if (d.success) { 
+                state.permInbox = [];
+                saveState();
+                toast(`Deleted ${d.result.deletedCount} emails`); 
+                els.btnPermCheck.click(); 
+            }
         } catch (e) { toast(e.message || 'Failed to delete', 'err'); }
     });
 
@@ -1288,8 +1386,7 @@
             </div>
         `).join('');
     }
-
-    // ===== EMAIL DETAIL - FIXED =====
+    // ===== EMAIL DETAIL =====
     window.viewDetail = async function(id, type) {
         els.modalBg.classList.add('active');
         els.modalBody.innerHTML = '<div class="empty"><span class="spin" style="width:28px;height:28px;"></span></div>';
@@ -1305,7 +1402,6 @@
             if (!d.success) throw new Error('Failed');
             const e = d.result;
             
-            // Store for toggle
             state.currentEmailDetail = { data: e, type: type, id: id, headers: h };
             
             let attachHtml = '';
@@ -1332,11 +1428,9 @@
                 } catch (x) { console.log('attach err', x); }
             }
             
-            // Determine if HTML content exists
             const hasHtml = e.htmlContent && e.htmlContent.trim().length > 0;
             const hasText = e.textContent && e.textContent.trim().length > 0;
             
-            // Build toggle buttons if both exist
             let toggleHtml = '';
             if (hasHtml && hasText) {
                 toggleHtml = `
@@ -1347,10 +1441,8 @@
                 `;
             }
             
-            // Build HTML content (iframe for sandboxed rendering)
             let htmlViewHtml = '';
             if (hasHtml) {
-                // Sanitize and prepare HTML for iframe
                 const sanitizedHtml = sanitizeHtml(e.htmlContent);
                 htmlViewHtml = `
                     <div id="view-html" class="email-content-view" style="display:block;">
@@ -1362,7 +1454,6 @@
                 `;
             }
             
-            // Build TXT content
             let txtViewHtml = '';
             if (hasText || !hasHtml) {
                 const content = e.textContent || e.htmlContent || '(No content)';
@@ -1391,7 +1482,6 @@
                 </div>
             `;
             
-            // Inject HTML into iframe after render
             if (hasHtml) {
                 setTimeout(() => {
                     const frame = document.getElementById('htmlFrame');
@@ -1426,7 +1516,6 @@
                             </html>
                         `);
                         doc.close();
-                        // Auto-resize iframe
                         setTimeout(() => {
                             try {
                                 frame.style.height = (doc.body.scrollHeight + 20) + 'px';
@@ -1441,7 +1530,6 @@
         }
     };
 
-    // Toggle between HTML and TXT view
     window.switchView = function(mode) {
         const btnHtml = document.getElementById('btnViewHtml');
         const btnTxt = document.getElementById('btnViewTxt');
@@ -1461,19 +1549,15 @@
         }
     };
 
-    // Sanitize HTML content (basic)
     function sanitizeHtml(html) {
         if (!html) return '';
-        // Remove script tags and event handlers
         let cleaned = html
             .replace(/<<script\b[^<<]*(?:(?!<\/script>)<<[^<<]*)*<<\/script>/gi, '')
-            .replace(/<<script[^>]*>[\s\S]*?<\/script>/gi, '')
             .replace(/javascript:/gi, 'disabled-javascript:')
             .replace(/on\w+\s*=\s*["'][^"']*["']/gi, '');
         return cleaned;
     }
 
-    // Escape HTML for text display
     function escapeHtml(text) {
         if (!text) return '';
         const div = document.createElement('div');
@@ -1506,7 +1590,6 @@
 
     els.modalClose.addEventListener('click', () => els.modalBg.classList.remove('active'));
     els.modalBg.addEventListener('click', e => { if (e.target === els.modalBg) els.modalBg.classList.remove('active'); });
-
     // ===== SYSTEM =====
     async function loadSystem() {
         try {
@@ -1564,8 +1647,17 @@
         }
     }, 30000);
 
-    // Init
+    // ===== INIT =====
     document.addEventListener('DOMContentLoaded', () => {
+        const hadState = loadState();
+        if (hadState) {
+            restoreTempUI();
+            restorePermUI();
+            restoreTab();
+            if (state.tempEmail) {
+                toast('Session restored from storage', 'ok');
+            }
+        }
         loadSystem();
     });
     </script>
